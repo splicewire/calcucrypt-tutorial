@@ -76,6 +76,15 @@ declare namespace App {
             teaser: string | null;
             category: string | null;
         };
+        export type ResolveCalculatorInputData = {
+            inputs: Record<
+                string,
+                | number
+                | string
+                | boolean
+                | Array<Record<string, number | string | boolean>>
+            >;
+        };
         namespace Filters {
             export type CalculatorFilterData = {
                 search?: string | null;

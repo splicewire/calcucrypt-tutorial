@@ -20,6 +20,11 @@ declare namespace App {
         }
     }
     namespace Data {
+        export type CalculatorEmbedData = {
+            anchor: string | null;
+            spec: App.Data.CalculatorSpecData;
+            resolution: App.Data.CalculatorResolutionData;
+        };
         export type CalculatorResolutionData = {
             facts: Record<string, App.Data.FactData>;
             seedEnv: Record<string, number>;
@@ -54,6 +59,22 @@ declare namespace App {
             symbol: string;
             stale: boolean;
             changePercent24h: number | null;
+        };
+        export type GuideData = {
+            slug: string;
+            title: string;
+            teaser: string | null;
+            artifactUrl: string;
+            artifactVersion: string;
+            readingMinutes: number;
+            category: string | null;
+            publishedAt: string | null;
+        };
+        export type GuideSummaryData = {
+            slug: string;
+            title: string;
+            teaser: string | null;
+            category: string | null;
         };
         namespace Filters {
             export type CalculatorFilterData = {
@@ -159,12 +180,23 @@ declare namespace App {
             export type CalculatorShowPageData = {
                 spec: App.Data.CalculatorSpecData;
                 resolution?: App.Data.CalculatorResolutionData;
+                guides: App.Data.GuideSummaryData[];
+                primaryGuide: App.Data.GuideSummaryData | null;
             };
             export type CanonicalMdxReviewPageData = {
                 entryId: string;
                 title: string;
                 versions: App.Data.CanonicalMdxVersionChoiceData[];
                 releases: Splicewire.Beam.Ux.Data.ReleaseData[];
+            };
+            export type GuideIndexPageData = {
+                guides: App.Data.GuideSummaryData[];
+                filters: Record<string, string>;
+            };
+            export type GuideShowPageData = {
+                guide: App.Data.GuideData;
+                embeds: App.Data.CalculatorEmbedData[];
+                links: App.Data.CalculatorSummaryData[];
             };
         }
     }

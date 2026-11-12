@@ -114,6 +114,12 @@ export interface FrameResources {
         createResult: Splicewire.Beam.Data.GitRepoData;
         actions: {};
     };
+    'guides': {
+        row: App.Data.GuideData;
+        edit: App.Data.GuideData;
+        createResult: App.Data.GuideData;
+        actions: {};
+    };
     'hooks': {
         row: Splicewire.Beam.Data.HookData;
         edit: Splicewire.Beam.Data.HookInputData;

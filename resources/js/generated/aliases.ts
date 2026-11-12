@@ -20,6 +20,7 @@ export type EntrySourceData = Splicewire.Beam.Ux.Data.EntrySourceData;
 export type FileBatchReconcileResultData = Splicewire.Beam.Ux.Data.FileBatchReconcileResultData;
 export type FileInspectionData = Splicewire.Beam.Ux.Data.FileInspectionData;
 export type FileReconcileResultData = Splicewire.Beam.Ux.Data.FileReconcileResultData;
+export type GuideData = App.Data.GuideData;
 export type InvitationAcceptedData = Splicewire.Beam.Accounts.Data.InvitationAcceptedData;
 export type PageEntryRefData = Splicewire.Beam.Ux.Data.PageEntryRefData;
 export type PhpApiIndexData = Splicewire.Beam.Docs.Data.PhpApiIndexData;

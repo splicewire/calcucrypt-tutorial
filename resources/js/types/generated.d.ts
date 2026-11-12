@@ -103,6 +103,15 @@ declare namespace App {
             currency: string;
             unlocks: string[];
         };
+        export type PurchasePlanInputData = {
+            plan: string;
+        };
+        export type PurchasePlanOutputData = {
+            plan: string;
+            paid: boolean;
+            declineCode: string | null;
+            teamPlan: string;
+        };
         export type ResolveCalculatorInputData = {
             inputs: Record<
                 string,

@@ -28,6 +28,7 @@ export type PhpApiIndexData = Splicewire.Beam.Docs.Data.PhpApiIndexData;
 export type PhpApiSymbolData = Splicewire.Beam.Docs.Data.PhpApiSymbolData;
 export type PlanOfferData = App.Data.PlanOfferData;
 export type PreviewLinkData = Splicewire.Beam.Ux.Data.PreviewLinkData;
+export type PurchasePlanOutputData = App.Data.PurchasePlanOutputData;
 export type RedirectData = Splicewire.Beam.Ux.Data.RedirectData;
 export type ReleaseChangesData = Splicewire.Beam.Ux.Data.ReleaseChangesData;
 export type ReleaseData = Splicewire.Beam.Ux.Data.ReleaseData;

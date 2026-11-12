@@ -1,8 +1,8 @@
-import type {
-    AuthEntryPageData,
-    ProfilePageData,
-    ResetPasswordPageData,
-} from '../../resources/js/generated/Splicewire/Beam/Accounts/Data/Pages';
+// The generated types are ambient (resources/js/types/generated.d.ts), so the page shapes are read by namespace.
+type AuthEntryPageData = Splicewire.Beam.Accounts.Data.Pages.AuthEntryPageData;
+type ProfilePageData = Splicewire.Beam.Accounts.Data.Pages.ProfilePageData;
+type ResetPasswordPageData =
+    Splicewire.Beam.Accounts.Data.Pages.ResetPasswordPageData;
 
 const profile: ProfilePageData = {
     entry: null,

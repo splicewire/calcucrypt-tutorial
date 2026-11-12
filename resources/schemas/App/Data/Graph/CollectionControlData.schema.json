@@ -1,0 +1,60 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "CollectionControlData",
+    "properties": {
+        "type": {
+            "type": "string"
+        },
+        "addLabel": {
+            "type": "string"
+        },
+        "minRows": {
+            "type": "integer"
+        },
+        "maxRows": {
+            "type": "integer"
+        },
+        "fields": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/CollectionFieldData"
+            }
+        },
+        "default": {
+            "type": "array"
+        }
+    },
+    "required": ["type", "fields", "default"],
+    "$id": "CollectionControlData",
+    "$defs": {
+        "CollectionFieldData": {
+            "type": "object",
+            "title": "CollectionFieldData",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "options": {
+                    "type": "array"
+                },
+                "default": {
+                    "type": ["string", "integer", "number", "boolean"]
+                },
+                "unit": {
+                    "type": "string"
+                },
+                "step": {
+                    "type": ["string", "integer", "number"]
+                }
+            },
+            "required": ["id", "type", "label"]
+        }
+    }
+}

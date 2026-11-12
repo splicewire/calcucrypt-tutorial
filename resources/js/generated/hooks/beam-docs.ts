@@ -3,18 +3,44 @@
 // Regenerate after any backend route change; the diff is the drift signal (client-sdk-codegen).
 // Source of truth: the in-process route manifest (a RouteManifestSource).
 
-import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
+import type { UseQueryOptions } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { route } from '@/lib/routes';
 
 type QueryOpts<T> = Omit<Partial<UseQueryOptions<T, Error, T>>, 'queryKey' | 'queryFn'>;
 
-export function useBeamDocsSearch(options?: QueryOpts<import("../Splicewire/Beam/Docs/Data").DocsSearchResultsData>) {
+export function useBeamDocsPhpApiIndex(options?: QueryOpts<Splicewire.Beam.Docs.Data.PhpApiIndexData>) {
+    return useQuery({
+        queryKey: ['beam-docs.php-api-index'],
+        queryFn: async () => {
+            const res = await api.get(route('beam-docs.php-api-index'));
+
+            return res.data.data as Splicewire.Beam.Docs.Data.PhpApiIndexData;
+        },
+        ...options,
+    });
+}
+
+export function useBeamDocsPhpApiSymbol(options?: QueryOpts<Splicewire.Beam.Docs.Data.PhpApiSymbolData>) {
+    return useQuery({
+        queryKey: ['beam-docs.php-api-symbol'],
+        queryFn: async () => {
+            const res = await api.get(route('beam-docs.php-api-symbol'));
+
+            return res.data.data as Splicewire.Beam.Docs.Data.PhpApiSymbolData;
+        },
+        ...options,
+    });
+}
+
+export function useBeamDocsSearch(options?: QueryOpts<Splicewire.Beam.Docs.Data.DocsSearchResultsData>) {
     return useQuery({
         queryKey: ['beam-docs.search'],
         queryFn: async () => {
             const res = await api.get(route('beam-docs.search'));
-            return res.data.data as import("../Splicewire/Beam/Docs/Data").DocsSearchResultsData;
+
+            return res.data.data as Splicewire.Beam.Docs.Data.DocsSearchResultsData;
         },
         ...options,
     });

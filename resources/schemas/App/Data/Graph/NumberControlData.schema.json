@@ -1,0 +1,27 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "NumberControlData",
+    "properties": {
+        "type": {
+            "type": "string"
+        },
+        "default": {
+            "type": ["integer", "number"]
+        },
+        "min": {
+            "type": ["integer", "number"]
+        },
+        "max": {
+            "type": ["integer", "number"]
+        },
+        "step": {
+            "type": ["string", "integer", "number"]
+        },
+        "unit": {
+            "type": "string"
+        }
+    },
+    "required": ["type", "default"],
+    "$id": "NumberControlData"
+}

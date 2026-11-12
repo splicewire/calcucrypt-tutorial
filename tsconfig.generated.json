@@ -11,5 +11,5 @@
             "@/*": ["./resources/js/*"]
         }
     },
-    "include": ["resources/js/generated/**/*.ts", "tests/Types/**/*.ts"]
+    "include": ["resources/js/types/**/*.d.ts", "resources/js/generated/**/*.ts", "tests/Types/**/*.ts"]
 }

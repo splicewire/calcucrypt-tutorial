@@ -1,0 +1,21 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "NodeRefData",
+    "properties": {
+        "connector": {
+            "type": "string"
+        },
+        "metric": {
+            "type": "string"
+        },
+        "symbolFrom": {
+            "type": "string"
+        },
+        "symbol": {
+            "type": "string"
+        }
+    },
+    "required": ["connector", "metric"],
+    "$id": "NodeRefData"
+}

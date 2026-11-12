@@ -3,7 +3,6 @@ import { router } from '@inertiajs/react';
 import { bodyClient } from '@splicewire/beam-inertia';
 import { ReleasePanel } from '@splicewire/beam-ux';
 import type { ReleaseRecord, ReleaseCommand } from '@splicewire/beam-ux';
-import type { CanonicalMdxReviewPageData } from '@/generated/App/Data/Pages';
 
 /** A version chooser and the shipped ReleasePanel, never an MDX canvas editor. */
 export default function CanonicalMdxReviewPage({
@@ -11,7 +10,7 @@ export default function CanonicalMdxReviewPage({
     title,
     versions,
     releases,
-}: CanonicalMdxReviewPageData) {
+}: App.Data.Pages.CanonicalMdxReviewPageData) {
     const [release, setRelease] = useState<ReleaseRecord | null>(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');

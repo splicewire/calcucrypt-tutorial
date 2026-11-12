@@ -1,0 +1,44 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "TableSpecData",
+    "properties": {
+        "over": {
+            "type": "string"
+        },
+        "columns": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/TableColumnData"
+            }
+        }
+    },
+    "required": ["over", "columns"],
+    "$id": "TableSpecData",
+    "$defs": {
+        "NodeFormat": {
+            "type": "string",
+            "title": "NodeFormat",
+            "enum": ["currency", "percent", "number"]
+        },
+        "TableColumnData": {
+            "type": "object",
+            "title": "TableColumnData",
+            "properties": {
+                "source": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "format": {
+                    "$ref": "#/$defs/NodeFormat"
+                }
+            },
+            "required": ["source", "id", "label"]
+        }
+    }
+}

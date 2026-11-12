@@ -1,0 +1,28 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "TableColumnData",
+    "properties": {
+        "source": {
+            "type": "string"
+        },
+        "id": {
+            "type": "string"
+        },
+        "label": {
+            "type": "string"
+        },
+        "format": {
+            "$ref": "#/$defs/NodeFormat"
+        }
+    },
+    "required": ["source", "id", "label"],
+    "$id": "TableColumnData",
+    "$defs": {
+        "NodeFormat": {
+            "type": "string",
+            "title": "NodeFormat",
+            "enum": ["currency", "percent", "number"]
+        }
+    }
+}

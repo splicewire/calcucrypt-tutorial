@@ -1,0 +1,106 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "CalculatorNodeData",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "kind": {
+            "$ref": "#/$defs/NodeKind"
+        },
+        "label": {
+            "type": "string"
+        },
+        "over": {
+            "type": "string"
+        },
+        "reducer": {
+            "$ref": "#/$defs/Reducer"
+        },
+        "of": {
+            "type": "string"
+        },
+        "count": {
+            "type": ["string", "integer"]
+        },
+        "init": {
+            "type": "string"
+        },
+        "step": {
+            "type": "string"
+        },
+        "expr": {
+            "type": "string"
+        },
+        "deps": {
+            "type": "array"
+        },
+        "control": {
+            "$ref": "#/$defs/NodeControlData"
+        },
+        "format": {
+            "$ref": "#/$defs/NodeFormat"
+        },
+        "ref": {
+            "$ref": "#/$defs/NodeRefData"
+        }
+    },
+    "required": ["id", "kind", "label"],
+    "$id": "CalculatorNodeData",
+    "$defs": {
+        "NodeKind": {
+            "type": "string",
+            "title": "NodeKind",
+            "enum": [
+                "input",
+                "ref",
+                "computed",
+                "output",
+                "collection",
+                "each",
+                "aggregate",
+                "fold"
+            ]
+        },
+        "Reducer": {
+            "type": "string",
+            "title": "Reducer",
+            "enum": ["sum", "avg", "min", "max", "count"]
+        },
+        "NodeControlData": {
+            "type": "object",
+            "title": "NodeControlData",
+            "properties": {
+                "type": {
+                    "type": "string"
+                }
+            },
+            "required": ["type"]
+        },
+        "NodeFormat": {
+            "type": "string",
+            "title": "NodeFormat",
+            "enum": ["currency", "percent", "number"]
+        },
+        "NodeRefData": {
+            "type": "object",
+            "title": "NodeRefData",
+            "properties": {
+                "connector": {
+                    "type": "string"
+                },
+                "metric": {
+                    "type": "string"
+                },
+                "symbolFrom": {
+                    "type": "string"
+                },
+                "symbol": {
+                    "type": "string"
+                }
+            },
+            "required": ["connector", "metric"]
+        }
+    }
+}

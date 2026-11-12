@@ -1,0 +1,45 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "title": "ChartSpecData",
+    "properties": {
+        "type": {
+            "type": "string"
+        },
+        "title": {
+            "type": "string"
+        },
+        "overNode": {
+            "type": "string"
+        },
+        "valueNode": {
+            "type": "string"
+        },
+        "labelField": {
+            "type": "string"
+        },
+        "series": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/ChartSeriesData"
+            }
+        }
+    },
+    "required": ["type", "series"],
+    "$id": "ChartSpecData",
+    "$defs": {
+        "ChartSeriesData": {
+            "type": "object",
+            "title": "ChartSeriesData",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                }
+            },
+            "required": ["id", "label"]
+        }
+    }
+}

@@ -95,6 +95,14 @@ declare namespace App {
             wouldCreate: number;
             skipped: number;
         };
+        export type PlanOfferData = {
+            slug: string;
+            name: string;
+            summary: string;
+            price: number;
+            currency: string;
+            unlocks: string[];
+        };
         export type ResolveCalculatorInputData = {
             inputs: Record<
                 string,

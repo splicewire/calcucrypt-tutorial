@@ -150,6 +150,12 @@ export interface FrameResources {
         createResult: Splicewire.Beam.Ux.Data.DashboardCardRowData;
         actions: {};
     };
+    'plans': {
+        row: App.Data.PlanOfferData;
+        edit: App.Data.PlanOfferData;
+        createResult: App.Data.PlanOfferData;
+        actions: {};
+    };
     'records': {
         row: Splicewire.Beam.Data.RecordData | Splicewire.Beam.Collections.PublicRecordData;
         edit: Splicewire.Beam.Data.RecordData;

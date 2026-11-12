@@ -26,6 +26,7 @@ export type InvitationAcceptedData = Splicewire.Beam.Accounts.Data.InvitationAcc
 export type PageEntryRefData = Splicewire.Beam.Ux.Data.PageEntryRefData;
 export type PhpApiIndexData = Splicewire.Beam.Docs.Data.PhpApiIndexData;
 export type PhpApiSymbolData = Splicewire.Beam.Docs.Data.PhpApiSymbolData;
+export type PlanOfferData = App.Data.PlanOfferData;
 export type PreviewLinkData = Splicewire.Beam.Ux.Data.PreviewLinkData;
 export type RedirectData = Splicewire.Beam.Ux.Data.RedirectData;
 export type ReleaseChangesData = Splicewire.Beam.Ux.Data.ReleaseChangesData;

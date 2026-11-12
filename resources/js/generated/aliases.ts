@@ -8,6 +8,7 @@
 export type AuthUserData = Splicewire.Beam.Accounts.Data.AuthUserData;
 export type BeamUxEntryBodyData = Splicewire.Beam.Ux.Data.BeamUxEntryBodyData;
 export type BeamUxEntryBodyInputData = Splicewire.Beam.Ux.Data.BeamUxEntryBodyInputData;
+export type CalculatorSpecData = App.Data.CalculatorSpecData;
 export type DocsSearchResultsData = Splicewire.Beam.Docs.Data.DocsSearchResultsData;
 export type EntryCanvasBindingsOutputData = Splicewire.Beam.Ux.Data.EntryCanvasBindingsOutputData;
 export type EntryComponentCapabilitiesOutputData = Splicewire.Beam.Ux.Data.EntryComponentCapabilitiesOutputData;

@@ -102,6 +102,12 @@ export interface FrameResources {
         createResult: Splicewire.Beam.Ux.Data.SitemapHealthRowData;
         actions: {};
     };
+    'calculators': {
+        row: App.Data.CalculatorSpecData;
+        edit: App.Data.CalculatorSpecData;
+        createResult: App.Data.CalculatorSpecData;
+        actions: {};
+    };
     'git-repo': {
         row: Splicewire.Beam.Data.GitRepoData;
         edit: Splicewire.Beam.Data.GitRepoData;

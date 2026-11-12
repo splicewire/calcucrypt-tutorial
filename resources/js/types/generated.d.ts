@@ -26,6 +26,21 @@ declare namespace App {
             seedVectors: Record<string, (number | null)[]>;
             vectorFacts: Record<string, (App.Data.FactData | null)[]>;
         };
+        export type CalculatorSpecData = {
+            slug: string;
+            name: string;
+            summary: string | null;
+            key: string;
+            category: string | null;
+            graph: App.Data.Graph.CalculatorGraphData;
+        };
+        export type CalculatorSummaryData = {
+            slug: string;
+            name: string;
+            summary: string | null;
+            key: string;
+            category: string | null;
+        };
         export type CanonicalMdxVersionChoiceData = {
             id: string;
             label: string;
@@ -137,6 +152,14 @@ declare namespace App {
             };
         }
         namespace Pages {
+            export type CalculatorIndexPageData = {
+                calculators: App.Data.CalculatorSummaryData[];
+                filters: Record<string, string>;
+            };
+            export type CalculatorShowPageData = {
+                spec: App.Data.CalculatorSpecData;
+                resolution?: App.Data.CalculatorResolutionData;
+            };
             export type CanonicalMdxReviewPageData = {
                 entryId: string;
                 title: string;

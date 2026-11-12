@@ -22,6 +22,17 @@ class IdentifierLabelTest extends TestCase
     protected function identifierLabelRatchet(): array
     {
         return [
+            'App\Data\Graph\CalculatorGraphData' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
+            'App\Data\Graph\CalculatorNodeData' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
+            'App\Data\Graph\ChartSeriesData' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
+            'App\Data\Graph\ChartSpecData' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
+            'App\Data\Graph\NodeControlData' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
+            'App\Data\Graph\NodeRefData' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
+            'App\Data\Graph\TableColumnData' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
+            'App\Data\Graph\TableSpecData' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
+            'App\Enums\NodeFormat' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
+            'App\Enums\NodeKind' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
+            'App\Enums\Reducer' => 'tutorial-dx 11: engine shape, held byte-identical to calcucrypt by scripts/parity-check; declare its label there',
             'Schemastud\Frame\Data\OverviewData' => 'APP-09b: declare #[Title] (schemastud/frame)',
             'Schemastud\Frame\Data\ResourceCapabilitiesData' => 'APP-09b: declare #[Title] (schemastud/frame)',
             'Schemastud\Frame\Data\SummaryFigureData' => 'APP-09b: declare #[Title] (schemastud/frame)',

@@ -23,7 +23,7 @@ declare namespace App {
         export type CalculatorEmbedData = {
             anchor: string | null;
             spec: App.Data.CalculatorSpecData;
-            resolution: App.Data.CalculatorResolutionData;
+            resolution: App.Data.CalculatorResolutionData | null;
         };
         export type CalculatorResolutionData = {
             facts: Record<string, App.Data.FactData>;
@@ -37,7 +37,9 @@ declare namespace App {
             summary: string | null;
             key: string;
             category: string | null;
-            graph: App.Data.Graph.CalculatorGraphData;
+            graph: App.Data.Graph.CalculatorGraphData | null;
+            locked: boolean;
+            requiredPlan: string | null;
         };
         export type CalculatorSummaryData = {
             slug: string;
@@ -45,6 +47,8 @@ declare namespace App {
             summary: string | null;
             key: string;
             category: string | null;
+            locked: boolean;
+            requiredPlan: string | null;
         };
         export type CanonicalMdxVersionChoiceData = {
             id: string;
@@ -215,7 +219,7 @@ declare namespace App {
             };
             export type CalculatorShowPageData = {
                 spec: App.Data.CalculatorSpecData;
-                resolution?: App.Data.CalculatorResolutionData;
+                resolution?: App.Data.CalculatorResolutionData | null;
                 guides: App.Data.GuideSummaryData[];
                 primaryGuide: App.Data.GuideSummaryData | null;
             };

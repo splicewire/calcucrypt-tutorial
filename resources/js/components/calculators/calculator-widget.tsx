@@ -18,7 +18,9 @@ type Resolution = App.Data.CalculatorResolutionData;
 // editor + a per-row allocation table. Both ground every figure in the same live, cited facts.
 // `savable` (the tool page) adds a signed-in reader's saved inputs to a scalar calculator.
 export function CalculatorWidget({ spec, resolution, savable = false }: { spec: Spec; resolution: Resolution; savable?: boolean }) {
-    const graph = spec.graph;
+    // Rendered only for an unlocked spec (the pages show LockedCalculator otherwise), and the server ships
+    // an unlocked calculator's graph, always: null means locked.
+    const graph = spec.graph as App.Data.Graph.CalculatorGraphData;
     const calc = useCalculator(spec.slug, graph, resolution);
 
     const collectionNode = graph.nodes.find((node) => node.kind === 'collection');

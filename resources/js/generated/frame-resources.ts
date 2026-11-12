@@ -162,6 +162,12 @@ export interface FrameResources {
         createResult: Splicewire.Beam.Filters.Data.SavedFilterData;
         actions: {};
     };
+    'saved-inputs': {
+        row: App.Data.SavedInputData;
+        edit: App.Data.SavedInputData;
+        createResult: App.Data.SavedInputData;
+        actions: {};
+    };
     'schemas': {
         row: Splicewire.Beam.Data.BeamSchemaData;
         edit: Splicewire.Beam.Data.BeamSchemaInputData;

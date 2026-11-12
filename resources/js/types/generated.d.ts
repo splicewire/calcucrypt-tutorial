@@ -76,6 +76,21 @@ declare namespace App {
             teaser: string | null;
             category: string | null;
         };
+        export type MigrateLegacySavedInputsFailureData = {
+            message: string;
+            errors: Record<string, string[]>;
+        };
+        export type MigrateLegacySavedInputsInputData = {
+            apply: boolean;
+        };
+        export type MigrateLegacySavedInputsOutputData = {
+            dryRun: boolean;
+            sourcePresent: boolean;
+            examined: number;
+            created: number;
+            wouldCreate: number;
+            skipped: number;
+        };
         export type ResolveCalculatorInputData = {
             inputs: Record<
                 string,
@@ -84,6 +99,18 @@ declare namespace App {
                 | boolean
                 | Array<Record<string, number | string | boolean>>
             >;
+        };
+        export type SavedInputData = {
+            id: string;
+            calculator: string;
+            name: string;
+            inputs: Record<string, number | string>;
+            savedAt: string | null;
+        };
+        export type SavedInputInputData = {
+            calculator?: string;
+            name?: string;
+            inputs?: Record<string, number | string>;
         };
         namespace Filters {
             export type CalculatorFilterData = {
@@ -223,6 +250,17 @@ declare namespace App {
             | 'aggregate'
             | 'fold';
         export type Reducer = 'sum' | 'avg' | 'min' | 'max' | 'count';
+    }
+    namespace SavedInputs {
+        export type LegacySavedInputRowData = {
+            id: string;
+            userId: string;
+            calculatorId: string;
+            name: string;
+            inputs: Record<string | number, any>;
+            createdAt: string;
+            updatedAt: string;
+        };
     }
 }
 declare namespace Illuminate {

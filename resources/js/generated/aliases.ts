@@ -33,4 +33,5 @@ export type ReleaseData = Splicewire.Beam.Ux.Data.ReleaseData;
 export type ReleaseFilesData = Splicewire.Beam.Ux.Data.ReleaseFilesData;
 export type ReleaseReadinessData = Splicewire.Beam.Ux.Data.ReleaseReadinessData;
 export type ReleaseRecordingData = Splicewire.Beam.Ux.Data.ReleaseRecordingData;
+export type SavedInputData = App.Data.SavedInputData;
 export type TeamData = Splicewire.Beam.Accounts.Data.TeamData;

@@ -464,6 +464,11 @@ declare namespace Splicewire {
                     ability: string;
                     effect: string;
                 };
+                export type ApiTokenCreateInputData = {
+                    name: string;
+                    abilities: string[] | null;
+                    expiresInDays?: number | null;
+                };
                 export type ApiTokenData = {
                     id: string;
                     name: string;
@@ -475,6 +480,9 @@ declare namespace Splicewire {
                     archivedAt: string | null;
                     isCurrent: boolean;
                     lastFour: string | null;
+                };
+                export type ApiTokenExpiryInputData = {
+                    expiresInDays?: number | null;
                 };
                 export type AuthUserData = {
                     id: string;
@@ -524,9 +532,18 @@ declare namespace Splicewire {
                     role: string;
                     joinedAt: string | null;
                 };
+                export type PasswordUpdateInputData = {
+                    currentPassword: string;
+                    password: string;
+                    passwordConfirmation: string;
+                };
+                export type ProfileDeleteInputData = {
+                    password: string;
+                };
                 export type ProfileUpdateInputData = {
                     name: string;
                     email: string;
+                    preferredLocale?: string | null;
                 };
                 export type RoleOptionData = {
                     value: string;
@@ -647,6 +664,8 @@ declare namespace Splicewire {
                         entry: Splicewire.Beam.Accounts.Data.Pages.PageEntryData | null;
                         mustVerifyEmail: boolean;
                         status: string | null;
+                        preferredLocale: string | null;
+                        supportedLocales: string[];
                     };
                     export type ResetPasswordPageData = {
                         slug: string;
@@ -783,6 +802,13 @@ declare namespace Splicewire {
                 subjectId?: string | null;
                 paused: boolean | null;
             };
+            export type MessageReferenceData = {
+                version: number;
+                key: string;
+                parameters: Record<string, string | number | boolean | null>;
+                default: string;
+                count: number | null;
+            };
             export type RecordData = {
                 id: string;
                 collection: string;
@@ -811,6 +837,115 @@ declare namespace Splicewire {
                 offset: number | null;
                 total: number | null;
             };
+            namespace Config {
+                export type ConfigEnvData = {
+                    name: string;
+                    set: boolean | null;
+                    file: string | null;
+                    line: number | null;
+                };
+                export type ConfigKeyData = {
+                    pointer: string;
+                    value: any;
+                    tier: Splicewire.Beam.Enums.ConfigTier;
+                    hostShadowsPackage: boolean;
+                    layers: Splicewire.Beam.Data.Config.ConfigLayerData[];
+                    env: Splicewire.Beam.Data.Config.ConfigEnvData | null;
+                    effect: Splicewire.Beam.Enums.ConfigEffect;
+                    ceiling: Splicewire.Beam.Enums.ConfigTier;
+                    overridable: boolean;
+                    secret: boolean;
+                    set: boolean;
+                    merge: Splicewire.Beam.Enums.ConfigMerge;
+                    lock: Splicewire.Beam.Data.Config.ConfigLockData | null;
+                };
+                export type ConfigLayerData = {
+                    tier: Splicewire.Beam.Enums.ConfigTier;
+                    value: any;
+                    source: string | null;
+                    shadowed: boolean;
+                    removed: boolean;
+                };
+                export type ConfigLockData = {
+                    pointer: string;
+                    reason: string;
+                    lockedAt: string | null;
+                };
+                export type ConfigLockInputData = {
+                    root: string;
+                    pointer: string;
+                    locked: boolean;
+                    reason: string | null;
+                };
+                export type ConfigOverrideData = {
+                    pointer: string;
+                    op: Splicewire.Beam.Enums.ConfigOverrideOp;
+                    value: any;
+                    secret: boolean;
+                    set: boolean;
+                    setAt: string | null;
+                    revision: string;
+                };
+                export type ConfigPinsData = {
+                    draft: number | null;
+                    published: number | null;
+                    draftPending: boolean;
+                };
+                export type ConfigRestoreInputData = {
+                    root: string;
+                    version: number;
+                };
+                export type ConfigSaveDraftInputData = {
+                    root: string;
+                    pointer: string;
+                    op: Splicewire.Beam.Enums.ConfigOverrideOp;
+                    value: string | null;
+                };
+                export type ConfigSectionCountsData = {
+                    keys: number;
+                    overridable: number;
+                    deploy: number;
+                    secrets: number;
+                    envBound: number;
+                };
+                export type ConfigSectionData = {
+                    id: string;
+                    root: string;
+                    title: string;
+                    description: string;
+                    owner: string;
+                    files: Splicewire.Beam.Data.Config.ConfigSectionFilesData;
+                    schema: Record<string, any>;
+                    values: Record<string | number, any>;
+                    keys: Splicewire.Beam.Data.Config.ConfigKeyData[];
+                    shadowedPackageKeys: string[];
+                    counts: Splicewire.Beam.Data.Config.ConfigSectionCountsData;
+                    overrides: Splicewire.Beam.Data.Config.ConfigOverrideData[];
+                    pins: Splicewire.Beam.Data.Config.ConfigPinsData;
+                    notice: string | null;
+                    tier: Splicewire.Beam.Enums.ConfigTier;
+                };
+                export type ConfigSectionFilesData = {
+                    package: string | null;
+                    host: string | null;
+                };
+                export type ConfigSectionRefInputData = {
+                    root: string;
+                };
+                export type ConfigVersionData = {
+                    id: string;
+                    version: number;
+                    label: string | null;
+                    createdBy: string | null;
+                    createdAt: string | null;
+                    draft: boolean;
+                    published: boolean;
+                };
+                export type ConfigVersionsData = {
+                    root: string;
+                    versions: Splicewire.Beam.Data.Config.ConfigVersionData[];
+                };
+            }
             namespace ResourceRegistry {
                 export type ResourceAffordancesData = {
                     list: boolean;
@@ -1084,8 +1219,18 @@ declare namespace Splicewire {
                     export type PublicationResponseData = {
                         data: Splicewire.Beam.Docs.Publishing.Data.PublicationData;
                     };
+                    export type PublishInputData = {
+                        version: string;
+                    };
                 }
             }
+        }
+        namespace Enums {
+            export type ConfigEffect = 'live' | 'reload' | 'deploy';
+            export type ConfigMerge = 'replace' | 'deep' | 'extend';
+            export type ConfigOverrideOp = 'set' | 'null' | 'unset';
+            export type ConfigTier =
+                'package' | 'host' | 'provider' | 'operator' | 'tenant';
         }
         namespace Filters {
             namespace Data {

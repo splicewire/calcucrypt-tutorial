@@ -56,8 +56,8 @@ class ProfitCalculator extends CalculatorDefinition
                 ['id' => 'sellPrice', 'kind' => 'ref', 'label' => 'Live price', 'format' => 'currency', 'ref' => ['connector' => 'coinmarketcap', 'metric' => 'spot_usd', 'symbolFrom' => 'asset']],
                 ['id' => 'cost', 'kind' => 'computed', 'label' => 'Cost basis', 'expr' => 'amount * buyPrice', 'deps' => ['amount', 'buyPrice'], 'format' => 'currency'],
                 ['id' => 'value', 'kind' => 'computed', 'label' => 'Current value', 'expr' => 'amount * sellPrice', 'deps' => ['amount', 'sellPrice'], 'format' => 'currency'],
-                ['id' => 'profit', 'kind' => 'output', 'label' => 'Profit / loss', 'expr' => 'value - cost', 'deps' => ['value', 'cost'], 'format' => 'currency'],
-                ['id' => 'roi', 'kind' => 'output', 'label' => 'ROI', 'expr' => 'cost == 0 ? 0 : (profit / cost) * 100', 'deps' => ['profit', 'cost'], 'format' => 'percent'],
+                ['id' => 'profit', 'kind' => 'output', 'label' => 'Profit / loss', 'expr' => 'value - cost', 'deps' => ['value', 'cost'], 'format' => 'currency', 'unit' => 'USD'],
+                ['id' => 'roi', 'kind' => 'output', 'label' => 'ROI', 'expr' => 'cost == 0 ? 0 : (profit / cost) * 100', 'deps' => ['profit', 'cost'], 'format' => 'percent', 'unit' => '%'],
             ],
             'outputs' => ['profit', 'roi'],
             'chart' => [

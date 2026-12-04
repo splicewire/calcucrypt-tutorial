@@ -65,7 +65,7 @@ class ConverterCalculator extends CalculatorDefinition
                 ['id' => 'toCoin', 'kind' => 'input', 'label' => 'To', 'control' => ['type' => 'enum', 'default' => 'ETH', 'options' => $assets]],
                 ['id' => 'fromPrice', 'kind' => 'ref', 'label' => 'From price', 'format' => 'currency', 'ref' => ['connector' => 'coinmarketcap', 'metric' => 'spot_usd', 'symbolFrom' => 'fromCoin']],
                 ['id' => 'toPrice', 'kind' => 'ref', 'label' => 'To price', 'format' => 'currency', 'ref' => ['connector' => 'coinmarketcap', 'metric' => 'spot_usd', 'symbolFrom' => 'toCoin']],
-                ['id' => 'converted', 'kind' => 'output', 'label' => 'Converted amount', 'expr' => 'toPrice == 0 ? 0 : (amount * fromPrice) / toPrice', 'deps' => ['amount', 'fromPrice', 'toPrice'], 'format' => 'number'],
+                ['id' => 'converted', 'kind' => 'output', 'label' => 'Converted amount', 'expr' => 'toPrice == 0 ? 0 : (amount * fromPrice) / toPrice', 'deps' => ['amount', 'fromPrice', 'toPrice'], 'format' => 'number', 'unit' => 'coins'],
                 ['id' => 'rate', 'kind' => 'output', 'label' => 'Exchange rate', 'expr' => 'toPrice == 0 ? 0 : fromPrice / toPrice', 'deps' => ['fromPrice', 'toPrice'], 'format' => 'number'],
             ],
             'outputs' => ['converted', 'rate'],

@@ -24,6 +24,10 @@ class CategoryCatalog
         'allocation' => 'Allocation',
         'tax' => 'Tax',
         'trader' => 'Trader',
+        'treasury' => 'Treasury',
+        'deposits' => 'Deposits',
+        'lending' => 'Lending',
+        'retirement' => 'Retirement',
     ];
 
     public static function nameFor(string $key): string
